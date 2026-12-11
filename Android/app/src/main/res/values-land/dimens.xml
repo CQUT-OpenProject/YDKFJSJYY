@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="section_gap">8dp</dimen>
+    <dimen name="row_gap">4dp</dimen>
+</resources>
