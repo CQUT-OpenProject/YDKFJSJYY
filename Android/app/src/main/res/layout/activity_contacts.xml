@@ -44,6 +44,16 @@
             android:paddingStart="16dp"
             android:paddingTop="12dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="16dp" />
+            android:paddingBottom="88dp" />
     </FrameLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add_contact"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="@string/new_contact"
+        app:srcCompat="@drawable/ic_add"
+        app:tint="@color/on_secondary" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

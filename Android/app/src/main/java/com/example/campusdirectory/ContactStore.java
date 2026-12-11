@@ -54,13 +54,37 @@ final class ContactStore extends SQLiteOpenHelper {
                 ContactGroup.valueOf(cursor.getString(3)), cursor.getString(4));
     }
 
+    Contact find(long id) {
+        try (Cursor cursor = getReadableDatabase().query(TABLE, COLUMNS, "_id = ?",
+                new String[]{Long.toString(id)}, null, null, null)) {
+            return cursor.moveToFirst() ? readContact(cursor) : null;
+        }
+    }
+
+    void add(String name, String phone, ContactGroup group, String homepage) {
+        insert(getWritableDatabase(), name, phone, group, homepage);
+    }
+
+    boolean update(long id, String name, String phone, ContactGroup group, String homepage) {
+        return getWritableDatabase().update(TABLE, values(name, phone, group, homepage),
+                "_id = ?", new String[]{Long.toString(id)}) == 1;
+    }
+
+    void delete(long id) {
+        getWritableDatabase().delete(TABLE, "_id = ?", new String[]{Long.toString(id)});
+    }
+
     private static void insert(SQLiteDatabase database, String name, String phone,
                                ContactGroup group, String homepage) {
+        database.insertOrThrow(TABLE, null, values(name, phone, group, homepage));
+    }
+
+    private static ContentValues values(String name, String phone, ContactGroup group, String homepage) {
         ContentValues values = new ContentValues();
         values.put("name", name);
         values.put("phone", phone);
         values.put("group_code", group.name());
         values.put("homepage", homepage);
-        database.insertOrThrow(TABLE, null, values);
+        return values;
     }
 }

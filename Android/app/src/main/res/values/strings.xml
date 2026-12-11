@@ -3,8 +3,6 @@
     <string name="demo_credentials">演示账号 demo　密码 123456</string>
     <string name="username">用户名</string>
     <string name="password">密码</string>
-    <string name="username_hint">输入用户名</string>
-    <string name="password_hint">输入密码</string>
     <string name="log_in">登录</string>
     <string name="reset">重置</string>
     <string name="cancel">取消</string>
@@ -36,4 +34,25 @@
     <string name="category_class">班级</string>
     <string name="category_teaching">教学</string>
     <string name="category_service">服务</string>
+    <string name="new_contact">新建联系人</string>
+    <string name="add">新建</string>
+    <string name="edit_contact">编辑联系人</string>
+    <string name="delete_contact">删除联系人</string>
+    <string name="confirm_delete">删除“%1$s”？</string>
+    <string name="delete">删除</string>
+    <string name="save">保存</string>
+    <string name="name">姓名</string>
+    <string name="contact_group">分组</string>
+    <string name="homepage">个人主页（选填）</string>
+    <string name="homepage_hint" translatable="false">https://example.org</string>
+    <string name="name_required">请输入姓名</string>
+    <string name="invalid_phone">请输入有效的电话号码</string>
+    <string name="invalid_homepage">请输入以 http:// 或 https:// 开头的完整网址</string>
+    <string name="contact_missing">这位联系人已被删除</string>
+    <string name="dial">拨打电话</string>
+    <string name="sms">发送短信</string>
+    <string name="open_homepage">打开主页</string>
+    <string name="share_contact">分享联系人</string>
+    <string name="share_details">%1$s（%2$s）\n%3$s</string>
+    <string name="no_handler">设备上没有可处理此操作的应用</string>
 </resources>
