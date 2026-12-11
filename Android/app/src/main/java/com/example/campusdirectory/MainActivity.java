@@ -4,10 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.inputmethod.EditorInfo;
+import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class MainActivity extends AppCompatActivity {
@@ -15,6 +17,8 @@ public class MainActivity extends AppCompatActivity {
     private TextInputEditText username;
     private TextInputEditText password;
     private TextView message;
+    private MaterialAutoCompleteTextView role;
+    private String[] roles;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +29,12 @@ public class MainActivity extends AppCompatActivity {
         username = findViewById(R.id.username);
         password = findViewById(R.id.password);
         message = findViewById(R.id.login_message);
+        role = findViewById(R.id.role);
+        roles = getResources().getStringArray(R.array.roles);
+        role.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, roles));
+        if (savedInstanceState == null && roles.length > 0) {
+            role.setText(roles[0], false);
+        }
         findViewById(R.id.login).setOnClickListener(view -> logIn());
         findViewById(R.id.reset).setOnClickListener(view -> clearForm());
         findViewById(R.id.cancel).setOnClickListener(view -> clearForm());
@@ -80,6 +90,8 @@ public class MainActivity extends AppCompatActivity {
             message.setText(null);
             Intent home = new Intent(this, UserActivity.class);
             home.putExtra(UserActivity.EXTRA_USERNAME, name);
+            String selectedRole = role.getText() == null ? "" : role.getText().toString();
+            home.putExtra(UserActivity.EXTRA_ROLE, selectedRole.isEmpty() && roles.length > 0 ? roles[0] : selectedRole);
             startActivity(home);
         } else {
             message.setText(R.string.login_error);
@@ -90,5 +102,8 @@ public class MainActivity extends AppCompatActivity {
         username.setText(null);
         password.setText(null);
         message.setText(null);
+        if (roles.length > 0) {
+            role.setText(roles[0], false);
+        }
     }
 }

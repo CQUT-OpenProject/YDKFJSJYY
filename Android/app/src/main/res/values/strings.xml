@@ -10,4 +10,26 @@
     <string name="cancel">取消</string>
     <string name="login_error">用户名或密码错误</string>
     <string name="welcome">欢迎，%1$s</string>
+    <string name="role">角色</string>
+    <string name="signed_in_role">当前身份 · %1$s</string>
+    <string-array name="roles">
+        <item>学生</item>
+        <item>教师</item>
+    </string-array>
+    <string name="contacts">通讯录</string>
+    <string name="all_contacts">全部联系人</string>
+    <string name="empty_contacts">暂无联系人</string>
+    <string name="group_classmates">同学</string>
+    <string name="group_committee">班委</string>
+    <string name="group_lecturers">任课教师</string>
+    <string name="group_advisors">辅导员</string>
+    <string name="group_academics">教务处</string>
+    <string name="group_library">图书馆</string>
+    <string name="group_clinic">校医院</string>
+    <string name="contact_summary">%1$s · %2$s\n%3$s</string>
+    <string name="contact_actions">%1$s的更多操作</string>
+    <string name="copy_phone">复制号码</string>
+    <string name="phone">电话</string>
+    <string name="phone_copied">已复制电话号码</string>
+    <string name="back">返回</string>
 </resources>
