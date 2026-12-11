@@ -36,9 +36,11 @@ final class ContactStore extends SQLiteOpenHelper {
         throw new IllegalStateException("Missing contacts migration: " + oldVersion + " to " + newVersion);
     }
 
-    List<Contact> list() {
+    List<Contact> list(ContactGroup group) {
         List<Contact> contacts = new ArrayList<>();
-        try (Cursor cursor = getReadableDatabase().query(TABLE, COLUMNS, null, null,
+        String selection = group == null ? null : "group_code = ?";
+        String[] args = group == null ? null : new String[]{group.name()};
+        try (Cursor cursor = getReadableDatabase().query(TABLE, COLUMNS, selection, args,
                 null, null, "_id DESC")) {
             while (cursor.moveToNext()) {
                 contacts.add(readContact(cursor));

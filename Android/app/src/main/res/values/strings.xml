@@ -32,4 +32,8 @@
     <string name="phone">电话</string>
     <string name="phone_copied">已复制电话号码</string>
     <string name="back">返回</string>
+    <string name="category_all">全部</string>
+    <string name="category_class">班级</string>
+    <string name="category_teaching">教学</string>
+    <string name="category_service">服务</string>
 </resources>
