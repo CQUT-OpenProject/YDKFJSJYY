@@ -1,19 +1,58 @@
 package com.example.campusdirectory;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 public class UserActivity extends AppCompatActivity {
+    private static final String TAG = "ActivityLifecycle";
     static final String EXTRA_USERNAME = "username";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d(TAG, "UserActivity.onCreate");
         setContentView(R.layout.activity_user);
 
         TextView welcome = findViewById(R.id.welcome);
         welcome.setText(getString(R.string.welcome, getIntent().getStringExtra(EXTRA_USERNAME)));
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "UserActivity.onStart");
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d(TAG, "UserActivity.onRestart");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "UserActivity.onResume");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "UserActivity.onPause");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "UserActivity.onStop");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "UserActivity.onDestroy");
     }
 }
