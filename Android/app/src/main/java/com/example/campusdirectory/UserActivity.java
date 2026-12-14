@@ -8,9 +8,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.tabs.TabLayout;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class UserActivity extends AppCompatActivity {
@@ -20,6 +19,7 @@ public class UserActivity extends AppCompatActivity {
     private static final String STATE_CATEGORY = "selected_category";
 
     private RecyclerView grid;
+    private CategoryAdapter categoryAdapter;
     private DirectoryCategory selected;
 
     @Override
@@ -39,32 +39,20 @@ public class UserActivity extends AppCompatActivity {
         DirectoryCategory initial = savedInstanceState == null ? DirectoryCategory.ALL
                 : DirectoryCategory.valueOf(savedInstanceState.getString(STATE_CATEGORY, DirectoryCategory.ALL.name()));
 
-        TabLayout categories = findViewById(R.id.categories);
-        for (DirectoryCategory category : DirectoryCategory.values()) {
-            TabLayout.Tab tab = categories.newTab().setText(category.label).setTag(category);
-            categories.addTab(tab, category == initial);
-        }
-        categories.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                if (tab.getTag() instanceof DirectoryCategory category) {
-                    selectCategory(category);
-                }
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {
-            }
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
-            }
-        });
+        RecyclerView categories = findViewById(R.id.categories);
+        categories.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(
+                this, RecyclerView.HORIZONTAL, false));
+        categoryAdapter = new CategoryAdapter(this::selectCategory);
+        categoryAdapter.submitCategories(Arrays.asList(DirectoryCategory.values()), initial);
+        categories.setAdapter(categoryAdapter);
         selectCategory(initial);
     }
 
     private void selectCategory(DirectoryCategory category) {
         selected = category;
+        if (categoryAdapter != null) {
+            categoryAdapter.setSelected(category);
+        }
         List<MenuAdapter.Entry> shortcuts = new ArrayList<>();
         if (category == DirectoryCategory.ALL) {
             shortcuts.add(new MenuAdapter.Entry(R.string.all_contacts, R.drawable.ic_directory,
