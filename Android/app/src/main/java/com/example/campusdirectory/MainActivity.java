@@ -16,11 +16,10 @@ import com.google.android.material.textfield.TextInputEditText;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "ActivityLifecycle";
-    private static final String DEMO_USER = "demo";
-    private static final String DEMO_PASS = "123456";
     static final String EXTRA_LOGOUT = "logout";
 
     private LoginPrefs prefs;
+    private UserStore userStore;
     private TextInputEditText username;
     private TextInputEditText password;
     private TextView message;
@@ -34,15 +33,17 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "MainActivity.onCreate");
         prefs = new LoginPrefs(this);
+        userStore = new UserStore(this);
         roles = getResources().getStringArray(R.array.roles);
 
         boolean fromLogout = getIntent().getBooleanExtra(EXTRA_LOGOUT, false);
         if (savedInstanceState == null && !fromLogout && prefs.isAutoLogin()) {
             String savedUser = prefs.getUsername();
             String savedPass = prefs.getPassword();
-            if (DEMO_USER.equals(savedUser) && DEMO_PASS.equals(savedPass)) {
+            UserAccount matched = userStore.authenticate(savedUser, savedPass);
+            if (matched != null) {
                 Toast.makeText(this, R.string.auto_login_notice, Toast.LENGTH_SHORT).show();
-                openHome(savedUser, resolveRole(prefs.getRole()));
+                openHome(matched.username(), resolveRole(matched.role()));
                 finish();
                 return;
             }
@@ -117,6 +118,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        if (userStore != null) {
+            userStore.close();
+        }
         super.onDestroy();
         Log.d(TAG, "MainActivity.onDestroy");
     }
@@ -137,15 +141,16 @@ public class MainActivity extends AppCompatActivity {
     private void logIn() {
         String name = username.getText() == null ? "" : username.getText().toString().trim();
         String pass = password.getText() == null ? "" : password.getText().toString();
-        if (DEMO_USER.equals(name) && DEMO_PASS.equals(pass)) {
+        UserAccount matched = userStore.authenticate(name, pass);
+        if (matched != null) {
             message.setText(null);
-            String selectedRole = resolveRole(role.getText() == null ? "" : role.getText().toString());
+            String selectedRole = resolveRole(matched.role());
             if (rememberPassword.isChecked()) {
-                prefs.saveCredentials(name, pass, selectedRole, autoLogin.isChecked());
+                prefs.saveCredentials(matched.username(), pass, selectedRole, autoLogin.isChecked());
             } else {
                 prefs.clearCredentials();
             }
-            openHome(name, selectedRole);
+            openHome(matched.username(), selectedRole);
         } else {
             message.setText(R.string.login_error);
         }

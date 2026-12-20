@@ -82,6 +82,8 @@ public class UserActivity extends AppCompatActivity {
                     () -> startActivity(new Intent(this, MemoActivity.class))));
             shortcuts.add(new MenuAdapter.Entry(R.string.file_manager, R.drawable.ic_files,
                     () -> startActivity(new Intent(this, FileManagerActivity.class))));
+            shortcuts.add(new MenuAdapter.Entry(R.string.user_management, R.drawable.ic_user_manage,
+                    () -> startActivity(new Intent(this, UserManageActivity.class))));
         }
         grid.setAdapter(new MenuAdapter(shortcuts));
     }

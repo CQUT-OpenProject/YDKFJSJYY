@@ -13,6 +13,7 @@
     <string-array name="roles">
         <item>学生</item>
         <item>教师</item>
+        <item>管理员</item>
     </string-array>
     <string name="contacts">通讯录</string>
     <string name="all_contacts">全部联系人</string>
@@ -62,7 +63,26 @@
     <string name="logout">退出登录</string>
 
     <string name="category_tools">工具</string>
+    <string name="memos">备忘录</string>
     <string name="file_manager">文件管理</string>
+
+    <string name="empty_memos">暂无备忘录</string>
+    <string name="new_memo">新建备忘录</string>
+    <string name="edit_memo">编辑备忘录</string>
+    <string name="delete_memo">删除备忘录</string>
+    <string name="share_memo">分享备忘录</string>
+    <string name="memo_actions">%1$s的更多操作</string>
+    <string name="memo_title">标题</string>
+    <string name="memo_content">内容</string>
+    <string name="memo_title_required">请输入备忘录标题</string>
+    <string name="memo_saved">已保存到内部存储</string>
+    <string name="memo_save_failed">保存失败，请重试</string>
+    <string name="memo_missing">该备忘录不存在或已被删除</string>
+    <string name="memo_storage_new">内部存储：files/（保存时自动生成 .txt 文件）</string>
+    <string name="memo_storage_existing">内部存储：%1$s · %2$s</string>
+    <string name="memo_meta">%1$s · %2$s</string>
+    <string name="sample_memo_title">欢迎使用校园备忘录</string>
+    <string name="sample_memo_content">本备忘录使用 Android 内部存储器文件访问技术（openFileOutput / openFileInput / fileList / deleteFile）保存在应用私有目录。\n\n你可以在“工具 → 文件管理 → 内部存储”中查看对应的 .txt 文件。</string>
 
     <string name="storage_internal">内部存储</string>
     <string name="storage_external_private">外部私有</string>
@@ -114,25 +134,36 @@
     <string name="confirm_delete_folder">删除文件夹“%1$s”及其全部内容？</string>
     <string name="directory_read_only">当前目录不允许新建文件或文件夹</string>
 
-
-    <string name="memos">备忘录</string>
-
-    <string name="empty_memos">暂无备忘录</string>
-    <string name="new_memo">新建备忘录</string>
-    <string name="edit_memo">编辑备忘录</string>
-    <string name="delete_memo">删除备忘录</string>
-    <string name="share_memo">分享备忘录</string>
-    <string name="memo_actions">%1$s的更多操作</string>
-    <string name="memo_title">标题</string>
-    <string name="memo_content">内容</string>
-    <string name="memo_title_required">请输入备忘录标题</string>
-    <string name="memo_saved">已保存到内部存储</string>
-    <string name="memo_save_failed">保存失败，请重试</string>
-    <string name="memo_missing">该备忘录不存在或已被删除</string>
-    <string name="memo_storage_new">内部存储：files/（保存时自动生成 .txt 文件）</string>
-    <string name="memo_storage_existing">内部存储：%1$s · %2$s</string>
-    <string name="memo_meta">%1$s · %2$s</string>
-    <string name="sample_memo_title">欢迎使用校园备忘录</string>
-    <string name="sample_memo_content">本备忘录使用 Android 内部存储器文件访问技术（openFileOutput / openFileInput / fileList / deleteFile）保存在应用私有目录。\n\n你可以在“工具 → 文件管理 → 内部存储”中查看对应的 .txt 文件。</string>
-
+    <string name="user_management">用户管理</string>
+    <string name="search_users_hint">搜索用户名、角色、电话或邮箱</string>
+    <string name="empty_users">暂无匹配用户</string>
+    <string name="new_user">新建用户</string>
+    <string name="edit_user">编辑用户</string>
+    <string name="delete_user">删除用户</string>
+    <string name="user_detail">查看详情</string>
+    <string name="user_actions">%1$s的更多操作</string>
+    <string name="user_email">邮箱（选填）</string>
+    <string name="user_phone_optional">电话（选填）</string>
+    <string name="user_email_hint" translatable="false">name@campus.edu</string>
+    <string name="user_subtitle">%1$s · %2$s</string>
+    <string name="user_username_required">请输入用户名</string>
+    <string name="user_username_exists">该用户名已存在</string>
+    <string name="user_password_required">请输入密码</string>
+    <string name="user_password_too_short">密码长度至少 4 位</string>
+    <string name="user_invalid_email">请输入有效的邮箱地址</string>
+    <string name="user_saved">已保存到 SQLite 数据库</string>
+    <string name="user_save_failed">保存失败，请检查用户名是否重复</string>
+    <string name="user_missing">该用户不存在或已被删除</string>
+    <string name="user_deleted">已删除用户：%1$s</string>
+    <string name="user_delete_last_blocked">至少需要保留一位用户，无法继续删除</string>
+    <string name="user_db_new">数据库：users.db · 表：users（保存后自动分配 ID）</string>
+    <string name="user_db_existing">数据库：users.db · 表：users · ID：%1$d</string>
+    <string name="user_detail_text">ID：%1$d\n用户名：%2$s\n角色：%3$s\n电话：%4$s\n邮箱：%5$s\n创建时间：%6$s</string>
+    <string name="user_detail_empty">未填写</string>
+    <string name="db_info">数据库信息</string>
+    <string name="db_info_detail">数据库名称：%1$s\n数据库版本：%2$d\n数据表：%3$s\n记录总数：%4$d 条\n存储路径：%5$s</string>
+    <string name="role_all">全部</string>
+    <string name="role_student">学生</string>
+    <string name="role_teacher">教师</string>
+    <string name="role_admin">管理员</string>
 </resources>
