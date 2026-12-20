@@ -78,6 +78,8 @@ public class UserActivity extends AppCompatActivity {
             }
         }
         if (category == DirectoryCategory.ALL || category == DirectoryCategory.TOOLS) {
+            shortcuts.add(new MenuAdapter.Entry(R.string.memos, R.drawable.ic_memo,
+                    () -> startActivity(new Intent(this, MemoActivity.class))));
             shortcuts.add(new MenuAdapter.Entry(R.string.file_manager, R.drawable.ic_files,
                     () -> startActivity(new Intent(this, FileManagerActivity.class))));
         }

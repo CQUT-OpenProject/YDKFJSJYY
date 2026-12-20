@@ -114,4 +114,25 @@
     <string name="confirm_delete_folder">删除文件夹“%1$s”及其全部内容？</string>
     <string name="directory_read_only">当前目录不允许新建文件或文件夹</string>
 
+
+    <string name="memos">备忘录</string>
+
+    <string name="empty_memos">暂无备忘录</string>
+    <string name="new_memo">新建备忘录</string>
+    <string name="edit_memo">编辑备忘录</string>
+    <string name="delete_memo">删除备忘录</string>
+    <string name="share_memo">分享备忘录</string>
+    <string name="memo_actions">%1$s的更多操作</string>
+    <string name="memo_title">标题</string>
+    <string name="memo_content">内容</string>
+    <string name="memo_title_required">请输入备忘录标题</string>
+    <string name="memo_saved">已保存到内部存储</string>
+    <string name="memo_save_failed">保存失败，请重试</string>
+    <string name="memo_missing">该备忘录不存在或已被删除</string>
+    <string name="memo_storage_new">内部存储：files/（保存时自动生成 .txt 文件）</string>
+    <string name="memo_storage_existing">内部存储：%1$s · %2$s</string>
+    <string name="memo_meta">%1$s · %2$s</string>
+    <string name="sample_memo_title">欢迎使用校园备忘录</string>
+    <string name="sample_memo_content">本备忘录使用 Android 内部存储器文件访问技术（openFileOutput / openFileInput / fileList / deleteFile）保存在应用私有目录。\n\n你可以在“工具 → 文件管理 → 内部存储”中查看对应的 .txt 文件。</string>
+
 </resources>

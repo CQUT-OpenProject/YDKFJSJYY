@@ -19,6 +19,14 @@
             android:label="@string/file_manager"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".MemoEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MemoActivity"
+            android:exported="false"
+            android:label="@string/memos" />
+        <activity
             android:name=".ContactEditActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
