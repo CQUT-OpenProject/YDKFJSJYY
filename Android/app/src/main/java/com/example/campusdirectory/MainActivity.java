@@ -6,35 +6,73 @@ import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "ActivityLifecycle";
+    private static final String DEMO_USER = "demo";
+    private static final String DEMO_PASS = "123456";
+    static final String EXTRA_LOGOUT = "logout";
+
+    private LoginPrefs prefs;
     private TextInputEditText username;
     private TextInputEditText password;
     private TextView message;
     private MaterialAutoCompleteTextView role;
+    private MaterialCheckBox rememberPassword;
+    private MaterialCheckBox autoLogin;
     private String[] roles;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "MainActivity.onCreate");
+        prefs = new LoginPrefs(this);
+        roles = getResources().getStringArray(R.array.roles);
+
+        boolean fromLogout = getIntent().getBooleanExtra(EXTRA_LOGOUT, false);
+        if (savedInstanceState == null && !fromLogout && prefs.isAutoLogin()) {
+            String savedUser = prefs.getUsername();
+            String savedPass = prefs.getPassword();
+            if (DEMO_USER.equals(savedUser) && DEMO_PASS.equals(savedPass)) {
+                Toast.makeText(this, R.string.auto_login_notice, Toast.LENGTH_SHORT).show();
+                openHome(savedUser, resolveRole(prefs.getRole()));
+                finish();
+                return;
+            }
+        }
+
         setContentView(R.layout.activity_main);
 
         username = findViewById(R.id.username);
         password = findViewById(R.id.password);
         message = findViewById(R.id.login_message);
         role = findViewById(R.id.role);
-        roles = getResources().getStringArray(R.array.roles);
+        rememberPassword = findViewById(R.id.remember_password);
+        autoLogin = findViewById(R.id.auto_login);
+
         role.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, roles));
-        if (savedInstanceState == null && roles.length > 0) {
-            role.setText(roles[0], false);
+        if (savedInstanceState == null) {
+            restoreSavedLogin();
         }
+
+        autoLogin.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked && !rememberPassword.isChecked()) {
+                rememberPassword.setChecked(true);
+            }
+        });
+        rememberPassword.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (!isChecked && autoLogin.isChecked()) {
+                autoLogin.setChecked(false);
+            }
+        });
+
         findViewById(R.id.login).setOnClickListener(view -> logIn());
         findViewById(R.id.reset).setOnClickListener(view -> clearForm());
         findViewById(R.id.cancel).setOnClickListener(view -> clearForm());
@@ -83,25 +121,57 @@ public class MainActivity extends AppCompatActivity {
         Log.d(TAG, "MainActivity.onDestroy");
     }
 
+    private void restoreSavedLogin() {
+        boolean remember = prefs.isRememberPassword();
+        rememberPassword.setChecked(remember);
+        autoLogin.setChecked(remember && prefs.isAutoLogin());
+        if (remember) {
+            username.setText(prefs.getUsername());
+            password.setText(prefs.getPassword());
+            role.setText(resolveRole(prefs.getRole()), false);
+        } else if (roles.length > 0) {
+            role.setText(roles[0], false);
+        }
+    }
+
     private void logIn() {
         String name = username.getText() == null ? "" : username.getText().toString().trim();
-        CharSequence pass = password.getText() == null ? "" : password.getText();
-        if ("demo".equals(name) && "123456".contentEquals(pass)) {
+        String pass = password.getText() == null ? "" : password.getText().toString();
+        if (DEMO_USER.equals(name) && DEMO_PASS.equals(pass)) {
             message.setText(null);
-            Intent home = new Intent(this, UserActivity.class);
-            home.putExtra(UserActivity.EXTRA_USERNAME, name);
-            String selectedRole = role.getText() == null ? "" : role.getText().toString();
-            home.putExtra(UserActivity.EXTRA_ROLE, selectedRole.isEmpty() && roles.length > 0 ? roles[0] : selectedRole);
-            startActivity(home);
+            String selectedRole = resolveRole(role.getText() == null ? "" : role.getText().toString());
+            if (rememberPassword.isChecked()) {
+                prefs.saveCredentials(name, pass, selectedRole, autoLogin.isChecked());
+            } else {
+                prefs.clearCredentials();
+            }
+            openHome(name, selectedRole);
         } else {
             message.setText(R.string.login_error);
         }
+    }
+
+    private void openHome(String name, String selectedRole) {
+        Intent home = new Intent(this, UserActivity.class);
+        home.putExtra(UserActivity.EXTRA_USERNAME, name);
+        home.putExtra(UserActivity.EXTRA_ROLE, selectedRole);
+        startActivity(home);
+    }
+
+    private String resolveRole(String candidate) {
+        if (candidate != null && !candidate.isEmpty()) {
+            return candidate;
+        }
+        return roles.length > 0 ? roles[0] : "";
     }
 
     private void clearForm() {
         username.setText(null);
         password.setText(null);
         message.setText(null);
+        rememberPassword.setChecked(false);
+        autoLogin.setChecked(false);
+        prefs.clearCredentials();
         if (roles.length > 0) {
             role.setText(roles[0], false);
         }

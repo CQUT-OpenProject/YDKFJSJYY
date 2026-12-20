@@ -1,5 +1,6 @@
 package com.example.campusdirectory;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
@@ -7,6 +8,8 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,6 +30,16 @@ public class UserActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         Log.d(TAG, "UserActivity.onCreate");
         setContentView(R.layout.activity_user);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
+        toolbar.inflateMenu(R.menu.user_toolbar);
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_logout) {
+                logout();
+                return true;
+            }
+            return false;
+        });
 
         TextView welcome = findViewById(R.id.welcome);
         welcome.setText(getString(R.string.welcome, getIntent().getStringExtra(EXTRA_USERNAME)));
@@ -65,6 +78,15 @@ public class UserActivity extends AppCompatActivity {
             }
         }
         grid.setAdapter(new MenuAdapter(shortcuts));
+    }
+
+    private void logout() {
+        new LoginPrefs(this).disableAutoLogin();
+        Intent login = new Intent(this, MainActivity.class);
+        login.putExtra(MainActivity.EXTRA_LOGOUT, true);
+        login.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(login);
+        finish();
     }
 
     @Override
