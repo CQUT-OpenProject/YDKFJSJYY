@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/file_open" android:title="@string/file_open" />
+    <item android:id="@+id/file_rename" android:title="@string/file_rename" />
+    <item android:id="@+id/file_properties" android:title="@string/file_properties" />
+    <item android:id="@+id/file_delete" android:title="@string/file_delete" />
+</menu>

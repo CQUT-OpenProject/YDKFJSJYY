@@ -77,6 +77,10 @@ public class UserActivity extends AppCompatActivity {
                         () -> startActivity(ContactsActivity.forGroup(this, group))));
             }
         }
+        if (category == DirectoryCategory.ALL || category == DirectoryCategory.TOOLS) {
+            shortcuts.add(new MenuAdapter.Entry(R.string.file_manager, R.drawable.ic_files,
+                    () -> startActivity(new Intent(this, FileManagerActivity.class))));
+        }
         grid.setAdapter(new MenuAdapter(shortcuts));
     }
 
